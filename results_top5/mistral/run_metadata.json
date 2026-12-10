@@ -1,0 +1,9 @@
+{
+  "dataset": "home_credit",
+  "feature_dict_group": "home_credit_features",
+  "primary_model": "lightgbm",
+  "n_test_total": 76878,
+  "n_rejected_locked": 1000,
+  "tp_correct_reject": 252,
+  "fp_false_reject": 748
+}

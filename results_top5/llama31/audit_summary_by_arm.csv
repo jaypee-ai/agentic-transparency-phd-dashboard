@@ -1,0 +1,6 @@
+arm,language,n_notices,her_rate,avg_unsupported,protected_violations,kendall_tau,feature_precision,feature_recall,sign_consistency,rouge_l,sts,rbi_score,avg_latency_sec
+arm_a_raw_llm,en,1000,1.0,5.516,0,0.0073,0.0097,0.0044,1.0,0.231,0.7339,0.75,14.9983
+arm_b_rule_template,en,1000,0.001,0.001,0,1.0,1.0,0.9998,1.0,1.0,1.0,1.0,0.0
+arm_b_rule_template,hi,1000,0.001,0.001,5,1.0,1.0,0.9998,1.0,1.0,1.0,0.9992,0.0
+arm_c_dual_agent,en,1000,0.104,0.148,0,0.9845,0.9952,0.9846,0.999,0.5236,0.8042,0.9973,17.329
+arm_c_dual_agent,hi,1000,0.207,0.776,5,0.9945,0.9812,0.9972,0.9995,0.635,0.792,0.9708,27.0633
