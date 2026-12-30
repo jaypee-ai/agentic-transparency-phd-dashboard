@@ -17,6 +17,8 @@ EXP_DIR = Path(__file__).resolve().parents[1]
 OUT_DIR = EXP_DIR / "outputs"
 RESULTS_TOP5_DIR = EXP_DIR / "results_top5"
 COMP_DIR = RESULTS_TOP5_DIR / "comparison"
+SEM4_V1_DIR = EXP_DIR / "results_sem4"
+SEM4_V2_DIR = EXP_DIR / "results_sem4_v2"
 LOGO_PATH = Path(__file__).resolve().parent / "assets" / "dbu_logo.png"
 
 # Global polished styling (works cleanly in both Light & Dark themes)
@@ -77,6 +79,8 @@ st.markdown(
       button[data-baseweb="tab"]:nth-child(4) p { color: #047857 !important; }
       button[data-baseweb="tab"]:nth-child(5) { border-color: #fde68a !important; color: #b45309 !important; }
       button[data-baseweb="tab"]:nth-child(5) p { color: #b45309 !important; }
+      button[data-baseweb="tab"]:nth-child(6) { border-color: #bae6fd !important; color: #0369a1 !important; }
+      button[data-baseweb="tab"]:nth-child(6) p { color: #0369a1 !important; }
 
       button[data-baseweb="tab"]:hover {
         transform: translateY(-1px);
@@ -101,6 +105,10 @@ st.markdown(
       button[data-baseweb="tab"][aria-selected="true"]:nth-child(5) {
         background: linear-gradient(135deg, #b45309, #d97706) !important;
         border-color: #b45309 !important;
+      }
+      button[data-baseweb="tab"][aria-selected="true"]:nth-child(6) {
+        background: linear-gradient(135deg, #075985, #0284c7) !important;
+        border-color: #075985 !important;
       }
       button[data-baseweb="tab"][aria-selected="true"] p,
       button[data-baseweb="tab"][aria-selected="true"] span,
@@ -320,13 +328,14 @@ with k4:
 
 st.write("")
 
-# ==================== 5 COLORED BOLD TABS ====================
-tab_rq, tab1, tab2, tab3, tab4 = st.tabs([
+# ==================== 6 COLORED BOLD TABS ====================
+tab_rq, tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "Research Questions & Findings",
     "Underwriter Benchmark (BFSI)",
     "Cross-LLM & K=3 vs K=5",
     "Pramana-Nyaya-Dharma & Tests",
     "Side-by-Side Letter Inspector",
+    "Cross-Domain & Critic-Repair (Sem 4)",
 ])
 
 with tab_rq:
@@ -536,3 +545,131 @@ with tab4:
                 label_visibility="collapsed",
                 key=f"{selected_model_label}_{selected_id}_{arm}_{lang}",
             )
+
+with tab5:
+    st.subheader("Semester 4: Cross-Domain Generalizability & Closed-Loop Critic–Repair (Llama-3.1-8B, SHAP = 5)")
+
+    if not SEM4_V2_DIR.exists() and not SEM4_V1_DIR.exists():
+        st.info("No Semester 4 outputs found in `results_sem4/` or `results_sem4_v2/`.")
+    else:
+        s1, s2, s3, s4 = st.columns(4)
+        with s1:
+            st.markdown(
+                "<div class='kpi-card' style='border-top-color:#0284c7;'>"
+                "<div class='kpi-label'>German Credit (HI Critic v2)</div>"
+                "<div class='kpi-value'>0.0000 HER</div>"
+                "<div class='kpi-foot'>Open-Loop <b>0.0870</b> &rarr; Closed-Loop <b>0.0000</b> (0/92 leaks)</div>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        with s2:
+            st.markdown(
+                "<div class='kpi-card' style='border-top-color:#059669;'>"
+                "<div class='kpi-label'>LendingClub (n=500, Critic v2)</div>"
+                "<div class='kpi-value'>0.108 EN / 0.042 HI</div>"
+                "<div class='kpi-foot'>v1 0.174/0.170 &bull; EN RBI <b>1.0000</b> &bull; &tau; &ge; <b>0.982</b></div>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        with s3:
+            st.markdown(
+                "<div class='kpi-card' style='border-top-color:#7c3aed;'>"
+                "<div class='kpi-label'>Prompt Perturbation (Critic v2)</div>"
+                "<div class='kpi-value'>0.0000–0.0400 EN HER</div>"
+                "<div class='kpi-foot'>HI Canonical HER: <b>0.2200 &rarr; 0.0400</b> (&minus;81.8%)</div>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
+        with s4:
+            st.markdown(
+                "<div class='kpi-card' style='border-top-color:#dc2626;'>"
+                "<div class='kpi-label'>Stress Privacy Guard (800 Evals)</div>"
+                "<div class='kpi-value'>0 Protected Leaks</div>"
+                "<div class='kpi-foot'>Missing-value HI HER: <b>0.0000</b> (n=35) &bull; &tau; = <b>1.000</b></div>"
+                "</div>",
+                unsafe_allow_html=True,
+            )
+
+        st.write("")
+        st.markdown("### 1. Cross-Ecosystem Credit Validation (`LendingClub` US P2P &amp; `German Credit` European Scorecard)")
+        ds_col1, ds_col2 = st.columns(2)
+        with ds_col1:
+            ds_choice = st.selectbox(
+                "Select Secondary Credit Ecosystem",
+                ["LendingClub (300k Stratified, n=500)", "German Credit (OpenML, n=92)"],
+                key="sem4_ds_select",
+            )
+        with ds_col2:
+            gate_choice = st.selectbox(
+                "Compare Architecture Generation",
+                ["v2: Closed-Loop Critic–Repair (results_sem4_v2)", "v1: Open-Loop Single-Pass (results_sem4)"],
+                key="sem4_gate_select",
+            )
+
+        is_lc = ds_choice.startswith("LendingClub")
+        is_v2 = gate_choice.startswith("v2")
+        sub_name = ("outputs_lending_club_v2" if is_lc else "outputs_german_credit_v2") if is_v2 else ("outputs_lending_club" if is_lc else "outputs_german_credit")
+        base_dir = (SEM4_V2_DIR if is_v2 else SEM4_V1_DIR) / sub_name
+        v1_dir = SEM4_V1_DIR / ("outputs_lending_club" if is_lc else "outputs_german_credit")
+        v2_dir = SEM4_V2_DIR / ("outputs_lending_club_v2" if is_v2 or True else "outputs_german_credit_v2")
+        if not is_lc:
+            v2_dir = SEM4_V2_DIR / "outputs_german_credit_v2"
+
+        if (v1_dir / "audit_summary_by_arm.csv").exists() and (v2_dir / "audit_summary_by_arm.csv").exists():
+            df_v1_s = pd.read_csv(v1_dir / "audit_summary_by_arm.csv")
+            df_v2_s = pd.read_csv(v2_dir / "audit_summary_by_arm.csv")
+            c_v1_rows = df_v1_s[df_v1_s["arm"] == "arm_c_dual_agent"].assign(Pipeline="v1 Open-Loop")
+            c_v2_rows = df_v2_s[df_v2_s["arm"] == "arm_c_dual_agent"].assign(Pipeline="v2 Closed-Loop Critic")
+            cmp_tbl = pd.concat([c_v1_rows, c_v2_rows], ignore_index=True)[
+                ["Pipeline", "language", "n_notices", "her_rate", "avg_unsupported", "protected_violations", "kendall_tau", "rbi_score", "rouge_l", "sts", "avg_latency_sec"]
+            ]
+            st.markdown(f"**Direct Open-Loop vs. Closed-Loop Comparison (`{'LendingClub' if is_lc else 'German Credit'}` Dual-Agent Arm C):**")
+            st.dataframe(cmp_tbl, use_container_width=True, hide_index=True)
+
+        if base_dir.exists():
+            c_left, c_right = st.columns(2)
+            with c_left:
+                if (base_dir / "underwriter_benchmark.csv").exists():
+                    st.markdown("**Stage 1 Cross-Domain Underwriter Benchmark:**")
+                    st.dataframe(pd.read_csv(base_dir / "underwriter_benchmark.csv"), use_container_width=True, hide_index=True)
+            with c_right:
+                if (base_dir / "audit_summary_by_arm.csv").exists():
+                    st.markdown("**All Experimental Arms Summary:**")
+                    st.dataframe(pd.read_csv(base_dir / "audit_summary_by_arm.csv"), use_container_width=True, hide_index=True)
+
+            f_col1, f_col2 = st.columns(2)
+            with f_col1:
+                fig_uw = base_dir / "figures" / "fig1_underwriter_model_benchmark.png"
+                if fig_uw.exists():
+                    st.image(str(fig_uw), caption="Cross-Domain Underwriter Benchmark", use_container_width=True)
+            with f_col2:
+                fig_pnd = base_dir / "figures" / "fig2_pramana_nyaya_dharma_comparison.png"
+                if fig_pnd.exists():
+                    st.image(str(fig_pnd), caption="Cross-Domain Pramana-Nyaya-Dharma Comparison", use_container_width=True)
+
+            if (base_dir / "hypothesis_test_results.json").exists():
+                with st.expander("View Cross-Domain Hypothesis Test JSON"):
+                    with open(base_dir / "hypothesis_test_results.json", "r", encoding="utf-8") as fh:
+                        st.json(json.load(fh))
+
+        st.divider()
+        st.markdown("### 2. Automated Prompt-Perturbation, Temperature (`0.0` vs. `0.3`) & Missing-Value Stress (`05_prompt_sensitivity_audit.py`)")
+        sen_v2_dir = SEM4_V2_DIR / "outputs_sem4_sensitivity_v2"
+        sen_v1_dir = SEM4_V1_DIR / "outputs_sem4_sensitivity"
+        if (sen_v2_dir / "prompt_sensitivity_summary.csv").exists():
+            st.markdown("**v2 Exact Top-5 Paired Open-Loop vs. Closed-Loop Sensitivity (`n = 50` Stratified Loans = `800` Evals):**")
+            st.dataframe(pd.read_csv(sen_v2_dir / "prompt_sensitivity_summary.csv"), use_container_width=True, hide_index=True)
+
+            m_col1, m_col2 = st.columns([2.2, 1])
+            with m_col1:
+                if (sen_v2_dir / "missing_value_stress_summary.csv").exists():
+                    st.markdown("**Missing-Value Edge-Case Stress Slice (`has_missing_feature = 1`, `n = 35` vs `has_missing_feature = 0`, `n = 15`):**")
+                    st.dataframe(pd.read_csv(sen_v2_dir / "missing_value_stress_summary.csv"), use_container_width=True, hide_index=True)
+            with m_col2:
+                if (sen_v2_dir / "sensitivity_metadata.json").exists():
+                    st.markdown("**Hardware Determinism Check (`temp=0.0`):**")
+                    with open(sen_v2_dir / "sensitivity_metadata.json", "r", encoding="utf-8") as fm:
+                        st.json(json.load(fm))
+        if (sen_v1_dir / "prompt_sensitivity_summary.csv").exists():
+            with st.expander("Legacy v1 Baseline Sensitivity Audit (n = 100 Loans, Stale-Lock Diagnostic)"):
+                st.dataframe(pd.read_csv(sen_v1_dir / "prompt_sensitivity_summary.csv"), use_container_width=True, hide_index=True)

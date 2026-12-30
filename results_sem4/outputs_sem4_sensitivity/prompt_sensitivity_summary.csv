@@ -1,0 +1,9 @@
+variant,temperature,language,n,her_rate,avg_unsupported,protected_leaks,kendall_tau,precision,recall,rbi_score,rouge_l,avg_latency_sec
+v1_canonical_t0,0.0,en,100,0.62,0.89,0,0.5542,0.8982,0.866,0.9825,0.4939,15.5277
+v1_canonical_t0,0.0,hi,100,0.15,0.34,0,0.994,0.9767,1.0,0.954,0.6558,39.5414
+v2_regulatory_formal,0.0,en,100,0.46,0.63,0,0.6264,0.9203,0.908,0.97,0.4562,17.6352
+v2_regulatory_formal,0.0,hi,100,0.56,0.6,0,0.904,0.9088,0.952,0.891,0.4536,54.9612
+v3_compact_structured,0.0,en,100,0.35,0.39,0,0.7282,0.9165,0.91,0.7725,0.4644,19.8493
+v3_compact_structured,0.0,hi,100,0.75,0.86,0,0.914,0.8622,0.998,0.84,0.4555,64.9696
+v4_stochastic_t03,0.3,en,100,0.53,0.62,0,0.5995,0.9127,0.89,0.9795,0.4927,30.32
+v4_stochastic_t03,0.3,hi,100,0.26,0.55,0,0.986,0.9584,1.0,0.948,0.591,60.8135

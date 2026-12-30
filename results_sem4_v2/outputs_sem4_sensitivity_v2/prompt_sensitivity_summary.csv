@@ -1,0 +1,17 @@
+gate_mode,variant,temperature,language,n,avg_attempts,her_rate,avg_unsupported,protected_leaks,kendall_tau,precision,recall,rbi_score,rouge_l,avg_latency_sec
+closed_loop_critic,v1_canonical_t0,0.0,en,50,1.12,0.04,0.04,0,1.0,0.9933,1.0,1.0,0.5238,18.3707
+closed_loop_critic,v1_canonical_t0,0.0,hi,50,1.38,0.04,0.04,0,1.0,0.9933,1.0,0.988,0.6386,57.2199
+closed_loop_critic,v2_regulatory_formal,0.0,en,50,1.18,0.0,0.0,0,1.0,1.0,1.0,0.996,0.4954,20.6895
+closed_loop_critic,v2_regulatory_formal,0.0,hi,50,2.42,0.18,0.2,0,0.9505,0.9469,0.964,0.866,0.4858,150.473
+closed_loop_critic,v3_compact_structured,0.0,en,50,1.84,0.02,0.02,0,0.996,1.0,0.996,0.996,0.5463,29.9098
+closed_loop_critic,v3_compact_structured,0.0,hi,50,2.44,0.28,0.34,0,0.959,0.9062,0.952,0.893,0.4536,161.6956
+closed_loop_critic,v4_stochastic_t03,0.3,en,50,1.1,0.02,0.02,0,1.0,1.0,0.996,1.0,0.5212,20.836
+closed_loop_critic,v4_stochastic_t03,0.3,hi,50,2.06,0.14,0.14,0,0.988,0.976,0.996,0.928,0.5727,109.9622
+open_loop,v1_canonical_t0,0.0,en,50,1.0,0.08,0.08,0,0.996,0.9933,0.992,1.0,0.5207,16.9071
+open_loop,v1_canonical_t0,0.0,hi,50,1.0,0.22,0.8,0,0.996,0.9827,0.996,0.988,0.6279,34.154
+open_loop,v2_regulatory_formal,0.0,en,50,1.0,0.04,0.04,0,1.0,1.0,0.992,0.976,0.4644,18.1067
+open_loop,v2_regulatory_formal,0.0,hi,50,1.0,0.26,0.28,0,0.9386,0.9326,0.932,0.827,0.4645,55.3614
+open_loop,v3_compact_structured,0.0,en,50,1.0,0.04,0.04,0,0.996,1.0,0.992,0.844,0.4685,14.9806
+open_loop,v3_compact_structured,0.0,hi,50,1.0,0.36,0.42,0,1.0,0.9328,1.0,0.864,0.442,68.5142
+open_loop,v4_stochastic_t03,0.3,en,50,1.0,0.06,0.06,0,0.996,0.9967,0.992,0.996,0.5182,19.5711
+open_loop,v4_stochastic_t03,0.3,hi,50,1.0,0.3,1.02,0,0.988,0.97,0.996,0.92,0.569,65.1032

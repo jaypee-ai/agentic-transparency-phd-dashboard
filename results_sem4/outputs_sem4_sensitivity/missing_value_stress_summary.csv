@@ -1,0 +1,17 @@
+variant,language,has_missing_feature,n,her_rate,kendall_tau,rbi_score
+v1_canonical_t0,en,0,89,0.5955,0.5559,0.9944
+v1_canonical_t0,en,1,11,0.8182,0.5408,0.8864
+v1_canonical_t0,hi,0,89,0.1461,0.9933,0.9551
+v1_canonical_t0,hi,1,11,0.1818,1.0,0.9455
+v2_regulatory_formal,en,0,89,0.4494,0.6247,0.9798
+v2_regulatory_formal,en,1,11,0.5455,0.6403,0.8909
+v2_regulatory_formal,hi,0,89,0.5506,0.8944,0.9
+v2_regulatory_formal,hi,1,11,0.6364,0.9818,0.8182
+v3_compact_structured,en,0,89,0.3371,0.7551,0.7787
+v3_compact_structured,en,1,11,0.4545,0.5111,0.7227
+v3_compact_structured,hi,0,89,0.764,0.9169,0.836
+v3_compact_structured,hi,1,11,0.6364,0.8909,0.8727
+v4_stochastic_t03,en,0,89,0.5056,0.6049,0.9854
+v4_stochastic_t03,en,1,11,0.7273,0.556,0.9318
+v4_stochastic_t03,hi,0,89,0.2247,0.9843,0.9528
+v4_stochastic_t03,hi,1,11,0.5455,1.0,0.9091

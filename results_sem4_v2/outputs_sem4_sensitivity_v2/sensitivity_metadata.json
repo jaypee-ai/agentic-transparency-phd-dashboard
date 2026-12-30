@@ -1,0 +1,6 @@
+{
+  "model": "llama3.1:8b",
+  "sample_n": 50,
+  "determinism_exact_match_rate": 0.2,
+  "determinism_pairs_tested": 20
+}
